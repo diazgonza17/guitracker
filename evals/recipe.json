@@ -1,0 +1,23 @@
+{
+  "source": "169a13066f7abfca686b1a28ee42be0cb6473056",
+  "cases": [
+    "G06",
+    "G07"
+  ],
+  "repetitions": 3,
+  "max_runs": 12,
+  "threshold_pct": 10,
+  "provider": "codex",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "per_round_limits": {
+    "case_seconds": 240,
+    "campaign_agent_seconds": 960,
+    "max_output_bytes": 16777216,
+    "max_runs": 4,
+    "automatic_retries": 0,
+    "token_limits_hard_enforced": false,
+    "observed_input_tokens_stop": 500000,
+    "observed_output_tokens_stop": 24000
+  }
+}

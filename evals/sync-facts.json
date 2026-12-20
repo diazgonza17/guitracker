@@ -1,0 +1,63 @@
+{
+  "status": "reference_observed",
+  "provider_full_batch_calls_ast": {
+    "yahoo_finance": true,
+    "twelvedata": true
+  },
+  "scenarios": {
+    "new_row": {
+      "plan_action_observed": "insert",
+      "sql_action_inferred": "insert",
+      "rows_sent_observed": 1,
+      "old_currency": "ARS",
+      "new_currency": "ARS",
+      "old_price": "100",
+      "new_price": "100",
+      "source_change": false
+    },
+    "price_change": {
+      "plan_action_observed": "update",
+      "sql_action_inferred": "update",
+      "rows_sent_observed": 1,
+      "old_currency": "ARS",
+      "new_currency": "ARS",
+      "old_price": "100",
+      "new_price": "101",
+      "source_change": false
+    },
+    "currency_only": {
+      "plan_action_observed": "unchanged",
+      "sql_action_inferred": "update",
+      "rows_sent_observed": 1,
+      "old_currency": "ARS",
+      "new_currency": "USD",
+      "old_price": "100",
+      "new_price": "100",
+      "source_change": false
+    },
+    "same_row": {
+      "plan_action_observed": "unchanged",
+      "sql_action_inferred": "unchanged",
+      "rows_sent_observed": 1,
+      "old_currency": "ARS",
+      "new_currency": "ARS",
+      "old_price": "100",
+      "new_price": "100",
+      "source_change": false
+    },
+    "source_only": {
+      "plan_action_observed": "unchanged",
+      "sql_action_inferred": "unchanged",
+      "rows_sent_observed": 1,
+      "old_currency": "ARS",
+      "new_currency": "ARS",
+      "old_price": "100",
+      "new_price": "100",
+      "source_change": true
+    }
+  },
+  "real_postgres_executed": false,
+  "network_used": false,
+  "sql_semantics": "Inference from captured WHERE and synthetic values, not execution on PostgreSQL",
+  "plan_semantics": "Actual frozen fetch_existing_prices/diff_prices/upsert_prices with fake cursors"
+}

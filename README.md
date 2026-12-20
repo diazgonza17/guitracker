@@ -96,3 +96,7 @@ reserved for once the `prices_snapshots` DDL is versioned.
 - Version the `prices_snapshots` schema (table + unique constraint + indexes).
 - Quantize fetched prices to the DB column scale (avoids spurious daily updates).
 - Collapse the near-duplicate yahoo/twelvedata pipelines behind one abstraction.
+
+## Agent evaluation
+
+For optional offline documentation experiments, see [evaluation instructions](evals/README.md).
