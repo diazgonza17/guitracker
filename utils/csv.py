@@ -35,11 +35,13 @@ def validate_and_load_csv(path: Path, *, symbol_column: str) -> pd.DataFrame:
         bad = df[df["price"] <= 0]
         raise ValidationError(f"Found non-positive price values in CSV file: {bad}")
     
-    df[symbol_column] = df[symbol_column].astype(str)
-    if (df[symbol_column].str.strip() == "").any():
-        bad = df[df[symbol_column].str.strip() == ""]
+    symbols = df[symbol_column].astype(str)
+    invalid_symbols = df[symbol_column].isna() | (symbols.str.strip() == "")
+    if invalid_symbols.any():
+        bad = df[invalid_symbols]
         raise ValidationError(f"Found invalid {symbol_column} values in CSV file: {bad}")
 
+    df[symbol_column] = symbols
     df = df.sort_values([symbol_column, "as_of_date"]).drop_duplicates(subset=[symbol_column, "as_of_date"], keep="last")
     return df
 

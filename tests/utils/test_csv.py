@@ -85,12 +85,6 @@ def test_non_positive_price_raises(tmp_path, bad_price):
         validate_and_load_csv(path, symbol_column=SYMBOL_COL)
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="Known bug: an empty symbol is read as NaN and astype(str) turns it "
-    "into the literal 'nan', so the empty-symbol check misses it. "
-    "Fix planned for a later iteration; remove this marker when fixed.",
-)
 def test_empty_symbol_raises(tmp_path):
     path = _write_csv(tmp_path, """
         as_of_date,price,yfinance_symbol
@@ -98,6 +92,23 @@ def test_empty_symbol_raises(tmp_path):
     """)
     with pytest.raises(ValidationError):
         validate_and_load_csv(path, symbol_column=SYMBOL_COL)
+
+
+@pytest.mark.parametrize("symbol_column", ["yfinance_symbol", "twelvedata_symbol"])
+@pytest.mark.parametrize(
+    "symbol_field",
+    ["", ",", ',""', ",   "],
+    ids=["missing-field", "empty-cell", "quoted-empty-cell", "spaces-only"],
+)
+def test_invalid_symbol_among_valid_rows_raises(tmp_path, symbol_column, symbol_field):
+    path = _write_csv(tmp_path, f"""
+        as_of_date,price,{symbol_column}
+        2026-01-01,10,AAPL
+        2026-01-02,11{symbol_field}
+        2026-01-03,12,MSFT
+    """)
+    with pytest.raises(ValidationError):
+        validate_and_load_csv(path, symbol_column=symbol_column)
 
 
 def test_symbols_not_in_assets_raises():

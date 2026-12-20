@@ -79,21 +79,20 @@ for the reproducible Windows installation.
 
 ```bash
 pip install -r requirements.txt -r requirements-dev.txt
-pytest                        # run the unit suite
-pytest --cov                  # with a coverage report
+python -m pytest -m "not integration"        # run the unit suite
+python -m pytest -m "not integration" --cov  # with a coverage report
 ```
 
 Tests run automatically on every push and pull request (`.github/workflows/tests.yml`).
 
 The unit suite is fast and hits no network or database — external calls are
-faked. Tests that need a **real Postgres** are marked `@pytest.mark.integration`
-and are deselected by default; run them explicitly with `pytest -m integration`.
-(That suite is reserved for once the `prices_snapshots` DDL is versioned.)
+faked. Use `-m "not integration"` to exclude integration explicitly; registering
+the marker does not deselect tests automatically. CI uses that explicit filter.
+There are currently no tests marked `integration`; a real-Postgres suite is
+reserved for once the `prices_snapshots` DDL is versioned.
 
 ## Open items
 
 - Version the `prices_snapshots` schema (table + unique constraint + indexes).
 - Quantize fetched prices to the DB column scale (avoids spurious daily updates).
-- Fix empty-symbol validation (currently an empty symbol reads as `"nan"` —
-  covered by an `xfail` test in `tests/utils/test_csv.py`).
 - Collapse the near-duplicate yahoo/twelvedata pipelines behind one abstraction.
