@@ -99,4 +99,4 @@ reserved for once the `prices_snapshots` DDL is versioned.
 
 ## Agent evaluation
 
-For optional offline documentation experiments, see [evaluation instructions](evals/README.md).
+For optional agent evaluations, start with the [offline onboarding check](evals/README.md#first-check). No provider account is required for that step.
