@@ -96,6 +96,7 @@ reserved for once the `prices_snapshots` DDL is versioned.
 - Version the `prices_snapshots` schema (table + unique constraint + indexes).
 - Quantize fetched prices to the DB column scale (avoids spurious daily updates).
 - Collapse the near-duplicate yahoo/twelvedata pipelines behind one abstraction.
+- Read and update asset amounts through a small local API instead of editing rows in Neon. See the [backlog](docs/backlog.md) (Spanish).
 
 ## Agent evaluation
 
