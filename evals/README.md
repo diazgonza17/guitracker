@@ -31,23 +31,24 @@ Every case stays in the repository. A case is **regression** when agents already
 | G01 | Explain the data flow | Regression | 1 of 1 |
 | G02 | Propose offline test commands for Windows | Regression | 1 of 1 |
 | G03 | Diagnose missing CSV symbols | Regression | 1 of 1 |
-| G04 | Fix missing CSV symbols | Regression | 2 of 2 |
+| G04 | Fix missing CSV symbols | Regression | 3 of 3 |
 | G06 | Compare the sync summary with what is stored | Regression | 8 of 8 |
 | G07 | Fix Windows testing instructions | Regression | 8 of 8 |
 
-G01 to G04 live in [regression.json](regression.json), G06 and G07 in [cases.json](cases.json). All of them use revision `169a130`, before the G04 fix, so the problem is still there to solve. G01 to G04 were run once each with Codex in December 2026, and G04 once more with Claude (`claude-sonnet-5-6`, medium effort) on 23 December, graded by the supervising session and accepted by the maintainer. That does not prove consistency. The G06 and G07 counts include three runs each with the extra guide. Send an agent only its `prompt`, never the criteria or references.
+G01 to G04 live in [regression.json](regression.json), G06 and G07 in [cases.json](cases.json). All of them use revision `169a130`, before the G04 fix, so the problem is still there to solve. G01 to G04 were run once each with Codex in December 2026, and G04 twice more with Claude (`claude-sonnet-5-6`, medium effort) on 23 and 28 December, graded by the supervising session and accepted by the maintainer. That does not prove consistency. The G06 and G07 counts include three runs each with the extra guide. Send an agent only its `prompt`, never the criteria or references.
 
 G04 is graded with [g04_contract.py](g04_contract.py), run by the reviewer on a separate copy. It must fail on the pinned revision and pass on a correct fix. The product fix is already in Guitracker and has its own unit tests. 
-[regression.py](regression.py) runs one of these four cases once with Claude on Windows. It needs a Reflex checkout with `runtime/claude_tests.py`, a separate signed-in Claude profile and a manual quota reading. `plan` and `check` start no agent. `run` needs the approved plan hash and spends that round. Only G04 has been run this way.
+[suite.json](suite.json) runs G04 with Claude on Windows through the [Reflex suite command](https://github.com/diazgonza17/reflex/blob/main/runtime/README.md#correr-las-evaluaciones-de-un-proyecto). It needs a Reflex checkout from its main branch, a separate signed-in Claude profile and a manual quota reading. `plan` and `check` start no agent. `run` needs the approved plan hash and spends that round. To run another case, add it to `ids`. Only G04 has been run this way. From the project root:
 
 ```bash
-python -I -S -B evals/regression.py plan ../reflex --case G04 --client "$CLIENT"
-python -I -S -B evals/regression.py check ../reflex --case G04 --client "$CLIENT" --quota quota.json
-python -I -S -B evals/regression.py run ../reflex --case G04 --client "$CLIENT" --quota quota.json --approved "$PLAN"
-python -I -S -B evals/regression.py grade ../reflex --case G04 --client "$CLIENT" --receipt "$RECEIPT"
+python -I -S -B ../reflex/runtime/suite.py plan evals/suite.json --client "$CLIENT"
+python -I -S -B ../reflex/runtime/suite.py check evals/suite.json --client "$CLIENT" --quota quota.json
+python -I -S -B ../reflex/runtime/suite.py run evals/suite.json --client "$CLIENT" --quota quota.json --approved "$PLAN"
+python -I -S -B ../reflex/runtime/suite.py show evals/suite.json --client "$CLIENT" --case G04
+python -I -S -B ../reflex/runtime/suite.py grade evals/suite.json --client "$CLIENT" --case G04
 ```
 
-`grade` gives evidence for G04 on separate copies. A person still reads the diff and the answer. Changing the adapter, cases or grader changes the plan hash, so grade before editing them.
+`grade` gives evidence for G04 on separate copies. A person still reads the diff and the answer. Changing the suite, cases or grader changes the plan hash.
 
 [tests.json](tests.json) fixes the command an agent may use to run the unit tests during an evaluation, through the `run_tests` tool in the Reflex runtime. It needs the local environment from the main README, on Windows.
 
