@@ -51,11 +51,25 @@ Add an entry to `assets.json`. Required for every asset:
 
 ## Running locally
 
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+Use Python 3.12, the version the workflows run. Create the environment and install
+the app and test dependencies:
 
-# Fetch + sync for one source (needs the env vars below):
+```bash
+python -m venv .venv
+source .venv/Scripts/activate   # Windows, Git Bash
+# source .venv/bin/activate     # macOS or Linux
+python -m pip install -r requirements.txt -r requirements-dev.txt
+```
+
+Run the same install command again when the requirements files change. If pip
+fails with `CERTIFICATE_VERIFY_FAILED` because an antivirus inspects connections,
+add `--use-feature=truststore` so pip uses the system certificates. Do not disable
+certificate verification.
+
+[Run the tests](#tests) to check the setup. To fetch and sync one source, set the
+[environment variables](#environment-variables) first. This writes to the database:
+
+```bash
 python -m yahoo_finance.run_daily
 python -m twelvedata.run_daily
 ```
@@ -77,8 +91,9 @@ for the reproducible Windows installation.
 
 ## Tests
 
+With the environment from [Running locally](#running-locally) active:
+
 ```bash
-pip install -r requirements.txt -r requirements-dev.txt
 python -m pytest -m "not integration"        # run the unit suite
 python -m pytest -m "not integration" --cov  # with a coverage report
 ```

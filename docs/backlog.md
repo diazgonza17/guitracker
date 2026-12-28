@@ -19,6 +19,10 @@ Registrado el 22/12/2026. Son ideas, no decisiones de implementación. Sirven co
 
 La prioridad de corto plazo son las etapas 0 a 2. La 3 puede ser una página local mínima.
 
+### Estado de la etapa 0
+
+En pausa desde el 23/12/2026, a pedido del dueño. Para retomar, correr `db/describe_schema.sql` en el SQL Editor de Neon. Lee solo el catálogo de Postgres, sin filas. Todavía no se probó contra ninguna base. Después revisar que el resultado no tenga datos privados, escribir `db/schema.sql` y recrear una base vacía de prueba.
+
 ### Seguridad mínima
 
 - La API escucha solo en la propia PC y pide una clave local. La conexión a la base queda en una variable de entorno.
