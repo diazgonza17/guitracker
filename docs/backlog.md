@@ -19,6 +19,12 @@ Registrado el 22/12/2026. Son ideas, no decisiones de implementación. Sirven co
 
 La prioridad de corto plazo son las etapas 0 a 2. La 3 puede ser una página local mínima.
 
+### Consulta directa de solo lectura
+
+Pedido del 30/12/2026. Además de la API, un agente tiene que poder consultar la base directamente, sin escribir. Primero desde Claude y después desde Codex. Las cargas pasan solo por la API.
+
+Propuesta, un usuario de Postgres con permiso de lectura sobre las tablas propias y sin acceso a las internas de Metabase. Falta investigar qué conector usar con cada proveedor. Se da por cumplida cuando una consulta responde y un intento de escritura falla.
+
 ### Estado de la etapa 0
 
 En pausa desde el 23/12/2026, a pedido del dueño. Para retomar, correr `db/describe_schema.sql` en el SQL Editor de Neon. Lee solo el catálogo de Postgres, sin filas. Todavía no se probó contra ninguna base. Después revisar que el resultado no tenga datos privados, escribir `db/schema.sql` y recrear una base vacía de prueba.
