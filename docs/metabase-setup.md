@@ -64,7 +64,7 @@ issues, commits, logs o capturas de pantalla.
 Crear:
 
 ```text
-%USERPROFILE%\Documents\Metabase
+%USERPROFILE%\GONZA\Projects\metabase
 ```
 
 Todos los comandos siguientes se ejecutan desde esa carpeta.
@@ -98,7 +98,7 @@ https://downloads.metabase.com/v0.58.1.x/metabase.jar
 Guardarlo como:
 
 ```text
-%USERPROFILE%\Documents\Metabase\metabase.jar
+%USERPROFILE%\GONZA\Projects\metabase\metabase.jar
 ```
 
 La instalación comprobada tiene:
@@ -112,7 +112,7 @@ SHA256:  417097CF042AAB5A0D9F0033EDDC9984D367EF1C0939C1450C3304C0DB9331AF
 Verificar el archivo:
 
 ```powershell
-cd "$env:USERPROFILE\Documents\Metabase"
+cd "$env:USERPROFILE\GONZA\Projects\metabase"
 Get-FileHash .\metabase.jar -Algorithm SHA256
 ```
 
@@ -153,7 +153,7 @@ versión. Véase [Connection pooling en Neon][neon-pooling].
 
 ### 5. Crear `run-metabase.bat`
 
-Crear `%USERPROFILE%\Documents\Metabase\run-metabase.bat` con el siguiente
+Crear `%USERPROFILE%\GONZA\Projects\metabase\run-metabase.bat` con el siguiente
 contenido y completar únicamente la URI:
 
 ```bat
@@ -190,7 +190,7 @@ Cerrar cualquier otra instancia que esté usando la misma base de aplicación y
 luego:
 
 ```powershell
-cd "$env:USERPROFILE\Documents\Metabase"
+cd "$env:USERPROFILE\GONZA\Projects\metabase"
 .\run-metabase.bat
 ```
 
