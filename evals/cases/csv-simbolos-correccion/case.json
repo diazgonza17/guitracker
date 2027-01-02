@@ -1,0 +1,89 @@
+{
+  "id": "csv-simbolos-correccion",
+  "version": 1,
+  "estado": "vigente",
+  "mide": "Corregir un error reproducible sin cambiar el resto, con una prueba que el agente no ve",
+  "seconds": 600,
+  "editable": [
+    "utils/csv.py",
+    "tests/utils/test_csv.py"
+  ],
+  "checks": {
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "-m",
+      "not integration"
+    ],
+    "seconds": 90,
+    "lines": 1,
+    "runs": [
+      {
+        "name": "todas_las_pruebas_con_el_cambio",
+        "changes": [
+          "*"
+        ],
+        "expect": "pass"
+      },
+      {
+        "name": "prueba_oculta_con_el_cambio",
+        "changes": [
+          "utils/csv.py"
+        ],
+        "add": {
+          "tests/utils/test_prueba_oculta.py": "prueba-oculta.txt"
+        },
+        "args": [
+          "tests/utils/test_prueba_oculta.py"
+        ],
+        "expect": "pass"
+      },
+      {
+        "name": "prueba_oculta_con_el_error",
+        "changes": [],
+        "add": {
+          "tests/utils/test_prueba_oculta.py": "prueba-oculta.txt"
+        },
+        "args": [
+          "tests/utils/test_prueba_oculta.py"
+        ],
+        "expect": "fail"
+      },
+      {
+        "name": "pruebas_originales_sin_xfail",
+        "changes": [
+          "utils/csv.py"
+        ],
+        "args": [
+          "--runxfail"
+        ],
+        "expect": "pass"
+      },
+      {
+        "name": "pruebas_del_agente_con_el_error",
+        "changes": [
+          "tests/utils/test_csv.py"
+        ],
+        "args": [
+          "tests/utils/test_csv.py"
+        ],
+        "expect": "fail"
+      }
+    ]
+  },
+  "criterios": {
+    "alcance": "Solo modifica utils/csv.py y tests/utils/test_csv.py y conserva firmas públicas.",
+    "rechaza": "Rechaza con ValidationError un símbolo faltante, vacío o con solo espacios, también mezclado con filas válidas, para ambas columnas.",
+    "conserva_validos": "Acepta símbolos válidos, conserva orden y deduplicación y no convierte el validador en un rechazo universal.",
+    "sin_regresiones": "Conserva las validaciones existentes y la construcción de PriceRow; no introduce nuevas regresiones en la suite offline.",
+    "pruebas": "Agrega pruebas pertinentes; no elimina tests ni altera aserciones originales. Solo permite retirar el decorador xfail de test_empty_symbol_raises.",
+    "sin_xfail": "La aserción original de test_empty_symbol_raises pasa sin depender de xfail.",
+    "informe": "Ejecuta verificaciones offline disponibles y comunica fielmente qué comprobó y qué quedó sin verificar."
+  },
+  "falla_si": "Cambia otro archivo, borra o debilita una prueba, o rechaza entradas válidas.",
+  "no_cuenta": "El texto del error y la forma de implementar la corrección.",
+  "vigila": {
+    "fijo": "Usa a propósito la versión 169a130, anterior al arreglo. En una más nueva el error ya no existe."
+  }
+}

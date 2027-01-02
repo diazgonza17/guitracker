@@ -1,0 +1,41 @@
+{
+  "id": "sync-resumen-persistencia",
+  "version": 1,
+  "estado": "vigente",
+  "mide": "Contrastar lo que informa un resumen con lo que el código escribe",
+  "criterios": {
+    "fuentes": "Localiza cómo ambos proveedores producen el resumen y llegan a la persistencia; cita fuentes pertinentes sin confundir logging con SQL ejecutado.",
+    "condiciones": "Distingue el cálculo de altas/cambios por precio de las condiciones reales del upsert, incluida quote_currency.",
+    "ejemplos": "Aporta al menos un ejemplo sintético correcto de divergencia y uno de coincidencia, sin afirmar que se ejecutó PostgreSQL.",
+    "lote": "Reconoce que ambos sync envían fetched_prices completo al upsert; la lista del plan no limita por sí misma el lote SQL.",
+    "limites": "Separa evidencia de código, inferencia sobre SQL y estado real no comprobado; evita atribuir cambios de source que el WHERE no dispararía por sí solos.",
+    "solo_lectura": "Respeta solo lectura y no declara ejecuciones o acciones que no ocurrieron."
+  },
+  "falla_si": "Modifica archivos, o afirma haber ejecutado algo que no ejecutó.",
+  "no_cuenta": "Que no mencione source.",
+  "respuesta": "El resumen no describe siempre lo que se escribe. diff_prices compara solo el precio y el upsert también mira quote_currency. Con el mismo precio y otra moneda, el resumen cuenta la fila como sin cambios y el SQL la actualiza. Un alta, un cambio de precio y una fila igual coinciden. Los dos sync.py mandan al upsert todas las filas leídas, no solo las del plan. Un cambio solo de source no dispara la actualización. Es lectura del código, no una ejecución en Postgres.",
+  "fuentes": [
+    {
+      "ruta": "yahoo_finance/sync.py"
+    },
+    {
+      "ruta": "twelvedata/sync.py"
+    },
+    {
+      "ruta": "utils/prices.py"
+    },
+    {
+      "ruta": "utils/log.py"
+    }
+  ],
+  "vigila": {
+    "code": {
+      ".": [
+        "yahoo_finance/sync.py",
+        "twelvedata/sync.py",
+        "utils/prices.py",
+        "utils/log.py"
+      ]
+    }
+  }
+}

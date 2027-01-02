@@ -1,4 +1,4 @@
-"""Behavioral checks for the approved G04 contract; owned by the evaluator."""
+"""Behavior of validate_and_load_csv that the task asks for. The evaluated agent never sees this file."""
 
 from datetime import date
 

@@ -1,4 +1,0 @@
-{
-  "command": [".venv/Scripts/python.exe", "-m", "pytest", "-m", "not integration"],
-  "seconds": 90
-}

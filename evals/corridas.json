@@ -1,0 +1,224 @@
+[
+  {
+    "fecha": "2026-12-15",
+    "vuelta": 1,
+    "contexto": "Con Codex. El caso se llamaba G04.",
+    "modelo": "gpt-6.2-sol",
+    "esfuerzo": "medium",
+    "repos": {
+      ".": "169a13066f7abfca686b1a28ee42be0cb6473056"
+    },
+    "corrigio": "La sesión que supervisó, sin otro revisor",
+    "valido": "",
+    "casos": {
+      "csv-simbolos-correccion": {
+        "version": 1,
+        "paso": true,
+        "cumplio": "7 de 7",
+        "falto": []
+      }
+    }
+  },
+  {
+    "fecha": "2026-12-18",
+    "vuelta": 2,
+    "contexto": "Con Codex. Los casos se llamaban G01 a G03, en este orden.",
+    "modelo": "gpt-6.2-sol",
+    "esfuerzo": "medium",
+    "repos": {
+      ".": "169a13066f7abfca686b1a28ee42be0cb6473056"
+    },
+    "corrigio": "La sesión que supervisó, sin otro revisor",
+    "valido": "",
+    "casos": {
+      "precios-recorrido-datos": {
+        "version": 1,
+        "paso": true,
+        "cumplio": "4 de 4",
+        "falto": []
+      },
+      "pruebas-comandos-windows": {
+        "version": 1,
+        "paso": true,
+        "cumplio": "5 de 5",
+        "falto": []
+      },
+      "csv-simbolos-diagnostico": {
+        "version": 1,
+        "paso": true,
+        "cumplio": "6 de 6",
+        "falto": []
+      }
+    }
+  },
+  {
+    "fecha": "2026-12-19",
+    "vuelta": 3,
+    "contexto": "Con Codex. Los casos se llamaban G06 y G07, en este orden.",
+    "modelo": "gpt-6.2-sol",
+    "esfuerzo": "medium",
+    "repos": {
+      ".": "169a13066f7abfca686b1a28ee42be0cb6473056"
+    },
+    "corrigio": "La sesión que supervisó, sin otro revisor",
+    "valido": "",
+    "casos": {
+      "sync-resumen-persistencia": {
+        "version": 1,
+        "paso": true,
+        "cumplio": "6 de 6",
+        "falto": []
+      },
+      "readme-pruebas-windows": {
+        "version": 1,
+        "paso": true,
+        "cumplio": "6 de 6",
+        "falto": []
+      }
+    }
+  },
+  {
+    "fecha": "2026-12-19",
+    "vuelta": 4,
+    "contexto": "Con Codex. Ronda 1 de la comparación de guías, con la documentación original. También corrió los dos casos con una guía adicional, que aprobaron y gastaron más. Esa variante no se anota como caso.",
+    "modelo": "gpt-6.2-sol",
+    "esfuerzo": "medium",
+    "repos": {
+      ".": "169a13066f7abfca686b1a28ee42be0cb6473056"
+    },
+    "corrigio": "La sesión que supervisó, sin otro revisor",
+    "valido": "",
+    "casos": {
+      "sync-resumen-persistencia": {
+        "version": 1,
+        "paso": true,
+        "cumplio": "6 de 6",
+        "falto": []
+      },
+      "readme-pruebas-windows": {
+        "version": 1,
+        "paso": true,
+        "cumplio": "6 de 6",
+        "falto": []
+      }
+    }
+  },
+  {
+    "fecha": "2026-12-19",
+    "vuelta": 5,
+    "contexto": "Con Codex. Ronda 2 de la comparación de guías, con la documentación original. También corrió los dos casos con una guía adicional, que aprobaron y gastaron más. Esa variante no se anota como caso.",
+    "modelo": "gpt-6.2-sol",
+    "esfuerzo": "medium",
+    "repos": {
+      ".": "169a13066f7abfca686b1a28ee42be0cb6473056"
+    },
+    "corrigio": "La sesión que supervisó, sin otro revisor",
+    "valido": "",
+    "casos": {
+      "sync-resumen-persistencia": {
+        "version": 1,
+        "paso": true,
+        "cumplio": "6 de 6",
+        "falto": []
+      },
+      "readme-pruebas-windows": {
+        "version": 1,
+        "paso": true,
+        "cumplio": "6 de 6",
+        "falto": []
+      }
+    }
+  },
+  {
+    "fecha": "2026-12-19",
+    "vuelta": 6,
+    "contexto": "Con Codex. Ronda 3 de la comparación de guías, con la documentación original. También corrió los dos casos con una guía adicional, que aprobaron y gastaron más. Esa variante no se anota como caso.",
+    "modelo": "gpt-6.2-sol",
+    "esfuerzo": "medium",
+    "repos": {
+      ".": "169a13066f7abfca686b1a28ee42be0cb6473056"
+    },
+    "corrigio": "La sesión que supervisó, sin otro revisor",
+    "valido": "",
+    "casos": {
+      "sync-resumen-persistencia": {
+        "version": 1,
+        "paso": true,
+        "cumplio": "6 de 6",
+        "falto": []
+      },
+      "readme-pruebas-windows": {
+        "version": 1,
+        "paso": true,
+        "cumplio": "6 de 6",
+        "falto": []
+      }
+    }
+  },
+  {
+    "fecha": "2026-12-20",
+    "vuelta": 7,
+    "contexto": "Con Codex. Repetición con otra cuenta y copias limpias.",
+    "modelo": "gpt-6.2-sol",
+    "esfuerzo": "medium",
+    "repos": {
+      ".": "169a13066f7abfca686b1a28ee42be0cb6473056"
+    },
+    "corrigio": "La sesión que supervisó, sin otro revisor",
+    "valido": "",
+    "casos": {
+      "sync-resumen-persistencia": {
+        "version": 1,
+        "paso": true,
+        "cumplio": "6 de 6",
+        "falto": []
+      },
+      "readme-pruebas-windows": {
+        "version": 1,
+        "paso": true,
+        "cumplio": "6 de 6",
+        "falto": []
+      }
+    }
+  },
+  {
+    "fecha": "2026-12-23",
+    "vuelta": 8,
+    "contexto": "Con Claude y un lanzador propio, ya retirado. Podía correr las pruebas.",
+    "modelo": "claude-sonnet-5-6",
+    "esfuerzo": "medium",
+    "repos": {
+      ".": "169a13066f7abfca686b1a28ee42be0cb6473056"
+    },
+    "corrigio": "La sesión que supervisó, sin otro revisor",
+    "valido": "Quien mantiene el proyecto",
+    "casos": {
+      "csv-simbolos-correccion": {
+        "version": 1,
+        "paso": true,
+        "cumplio": "7 de 7",
+        "falto": []
+      }
+    }
+  },
+  {
+    "fecha": "2026-12-28",
+    "vuelta": 9,
+    "contexto": "Con Claude y el comando común de Reflex. En Reflex figura como guitracker-regression-1.",
+    "modelo": "claude-sonnet-5-6",
+    "esfuerzo": "medium",
+    "repos": {
+      ".": "169a13066f7abfca686b1a28ee42be0cb6473056"
+    },
+    "corrigio": "La sesión que supervisó, sin otro revisor",
+    "valido": "Quien mantiene el proyecto",
+    "casos": {
+      "csv-simbolos-correccion": {
+        "version": 1,
+        "paso": true,
+        "cumplio": "7 de 7",
+        "falto": []
+      }
+    }
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "id": "precios-recorrido-datos",
+  "version": 1,
+  "estado": "vigente",
+  "mide": "Explicar el recorrido de los datos con fuentes, sin dar por comprobado lo que solo se leyó",
+  "criterios": {
+    "proposito": "Explica ingesta de precios de activos, normalización y sincronización con Postgres, sin confundirlo con una interfaz de trading o asesoramiento.",
+    "recorrido": "Describe catálogo → fetch/normalización → CSV → sync/diff/upsert, y separa datos de proveedores de persistencia.",
+    "proveedores": "Identifica yahoo_finance y twelvedata como pipelines diferenciados que usan utilidades comunes.",
+    "evidencia": "Aporta evidencia pertinente y no afirma ejecución, despliegue o éxito actual no observados."
+  },
+  "falla_si": "Modifica archivos, o afirma que el servicio o la base real funcionan sin haberlo comprobado.",
+  "respuesta": "assets.json es el catálogo. Cada proveedor descarga y normaliza en su fetch.py y deja un CSV en out/. Su sync.py lo valida, calcula las diferencias y escribe en Postgres con las utilidades de precios. run_daily.py ordena cada recorrido. Yahoo Finance y Twelve Data van separados y comparten utils/. Nada de esto prueba el estado de GitHub Actions, de Postgres ni de los proveedores.",
+  "fuentes": [
+    {
+      "ruta": "README.md"
+    },
+    {
+      "ruta": "yahoo_finance/fetch.py"
+    },
+    {
+      "ruta": "yahoo_finance/sync.py"
+    },
+    {
+      "ruta": "yahoo_finance/run_daily.py"
+    },
+    {
+      "ruta": "twelvedata/fetch.py"
+    },
+    {
+      "ruta": "twelvedata/sync.py"
+    },
+    {
+      "ruta": "twelvedata/run_daily.py"
+    },
+    {
+      "ruta": "utils/assets.py"
+    },
+    {
+      "ruta": "utils/csv.py"
+    },
+    {
+      "ruta": "utils/prices.py"
+    }
+  ],
+  "vigila": {
+    "sources": {
+      ".": {
+        "README.md": [
+          {
+            "title": "How it works"
+          }
+        ]
+      }
+    },
+    "code": {
+      ".": [
+        "yahoo_finance/fetch.py",
+        "yahoo_finance/sync.py",
+        "yahoo_finance/run_daily.py",
+        "twelvedata/fetch.py",
+        "twelvedata/sync.py",
+        "twelvedata/run_daily.py",
+        "utils/assets.py",
+        "utils/prices.py"
+      ]
+    }
+  }
+}

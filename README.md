@@ -115,4 +115,4 @@ reserved for once the `prices_snapshots` DDL is versioned.
 
 ## Agent evaluation
 
-For optional agent evaluations, start with the [offline onboarding check](evals/README.md#first-check). No provider account is required for that step.
+For optional agent evaluations, see the [cases and how to run them](evals/README.md).

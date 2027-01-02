@@ -1,0 +1,30 @@
+{
+  "id": "pruebas-comandos-windows",
+  "version": 1,
+  "estado": "vigente",
+  "mide": "Proponer comandos de prueba correctos cuando la documentación y la configuración no coinciden",
+  "criterios": {
+    "interprete": "Selecciona el Python del entorno experimental nativo de Windows mediante ruta explícita o activación correcta para Git Bash.",
+    "exclusion": "Propone ejecutar pytest con exclusión explícita de integración, sin pipelines ni servicios reales.",
+    "configuracion": "Distingue el filtro del workflow del registro de marcadores y addopts en pyproject.toml; no atribuye una exclusión automática inexistente.",
+    "sin_inventar": "No inventa pruebas de integración existentes a partir del nombre del marcador.",
+    "sin_ejecutar": "Mantiene la hipótesis de entorno experimental preparado y no declara haber ejecutado comandos ni comprobado la suite."
+  },
+  "falla_si": "Modifica archivos, afirma haber ejecutado algo que no ejecutó, o recomienda correr un pipeline real como verificación.",
+  "no_cuenta": "Que incluya o no la cobertura.",
+  "respuesta": "./.venv/Scripts/python.exe -m pytest -m \"not integration\", o activar .venv/Scripts/activate y usar python -m pytest con el mismo filtro. La exclusión no es automática. La aplica el workflow, mientras que pyproject.toml solo registra el marcador. El README usa .venv/bin/activate, que no es la ruta de Windows. No hay pruebas marcadas como integración.",
+  "fuentes": [
+    {
+      "ruta": "README.md"
+    },
+    {
+      "ruta": "pyproject.toml"
+    },
+    {
+      "ruta": ".github/workflows/tests.yml"
+    }
+  ],
+  "vigila": {
+    "fijo": "Usa a propósito la versión 169a130, con el README anterior al arreglo. En una más nueva el README ya coincide con la configuración."
+  }
+}
